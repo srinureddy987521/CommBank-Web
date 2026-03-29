@@ -11,7 +11,7 @@ import { selectGoalsMap, updateGoal as updateGoalRedux } from '../../../store/go
 import { useAppDispatch, useAppSelector } from '../../../store/hooks'
 import DatePicker from '../../components/DatePicker'
 import { Theme } from '../../components/Theme'
-import { Picker } from 'emoji-mart'
+import { Picker} from 'emoji-mart'
 import 'emoji-mart/css/emoji-mart.css'
 import GoalIcon from './GoalIcon'
 
@@ -25,7 +25,6 @@ export function GoalManager(props: Props) {
   const [targetDate, setTargetDate] = useState<Date | null>(null)
   const [targetAmount, setTargetAmount] = useState<number | null>(null)
   const [showPicker, setShowPicker] = useState(false)
-
   useEffect(() => {
     setName(props.goal.name)
     setTargetDate(props.goal.targetDate)
@@ -53,19 +52,21 @@ export function GoalManager(props: Props) {
     updateGoalApi(props.goal.id, updatedGoal)
   }
 
-  const updateTargetAmountOnChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const nextTargetAmount = parseFloat(event.target.value)
-   const updatedGoal: Goal = {
-  ...props.goal,
-  name: name ?? props.goal.name,
-  targetDate: targetDate ?? props.goal.targetDate,
-  targetAmount: nextTargetAmount,
-  icon: props.goal.icon ?? "🏠"
-} 
-    dispatch(updateGoalRedux(updatedGoal))
-    updateGoalApi(props.goal.id, updatedGoal)
+const updateTargetAmountOnChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const nextTargetAmount = parseFloat(event.target.value)
+  setTargetAmount(nextTargetAmount)
+
+  const updatedGoal: Goal = {
+    ...props.goal,
+    name: name ?? props.goal.name,
+    targetDate: targetDate ?? props.goal.targetDate,
+    targetAmount: nextTargetAmount,
+    icon: props.goal.icon ?? "🏠"
   }
 
+  dispatch(updateGoalRedux(updatedGoal))
+  updateGoalApi(props.goal.id, updatedGoal)
+}
   const pickDateOnChange = (date: MaterialUiPickersDate) => {
     if (date != null) {
       setTargetDate(date)
